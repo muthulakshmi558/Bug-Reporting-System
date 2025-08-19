@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bug Reports</h2>
+
+{% if last_bug %}
+<div class="alert alert-info">Your last submitted bug: <strong>{{ last_bug }}</strong></div>
+{% endif %}
+
+<ul class="list-group">
+    {% for bug in bugs %}
+    <li class="list-group-item">
+        <h5>{{ bug.title }}</h5>
+        <p>{{ bug.description }}</p>
+    </li>
+    {% else %}
+    <li class="list-group-item">No bugs reported yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
